@@ -1,0 +1,13 @@
+diff --git a/src/Makefile b/src/Makefile
+index 0f05ed6..357e80e 100644
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -11,7 +11,7 @@ HOST_CC ?= $(HOST_COMPILE)$(CC)
+ 
+ CPPFLAGS += -DVERSION=\"$(VERSION)\" -DBUILD_DATE="\"$(BUILD_DATE)\"" -D_POSIX_C_SOURCE=200809L -D_FILE_OFFSET_BITS=64
+ CFLAGS += -W -Wall -O2 -pedantic -std=c99
+-LIBS += -lusb -ldl
++LIBS += -lusb
+ 
+ DEPENDS = Makefile ../config.mk
+ 

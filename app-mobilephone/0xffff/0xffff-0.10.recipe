@@ -1,12 +1,42 @@
 SUMMARY="TI OMAP Fiasco Firmware Flasher"
-DESCRIPTION="0xffff is FOSS CLI TI OMAP Fiasco Firmware Flasher for Nokia Maemo and Meego Device"
+DESCRIPTION="A FOSS CLI TI OMAP Fiasco Firmware Flasher for Nokia Maemo and Meego Device"
 HOMEPAGE="https://github.com/pali/0xFFFF"
-COPYRIGHT="Copyright 2007-2010  pancake
-	Copyright 2011-2012  Pali Rohár"
-LICENSE="GNU GPL V3"
+COPYRIGHT="2007-2010  pancake
+	2011-2012  Pali Rohár"
+LICENSE="GNU GPL v3"
 REVISION="1"
 SOURCE_URI="https://github.com/pali/0xFFFF/releases/download/$portVersion/0xFFFF-$portVersion.tar.gz"
-CHECKSUM_SHA256=""
-PATCHES"0xffff-$portVersion.pacthset"
-
+CHECKSUM_SHA256="3bef85dcb4fa51644fbea8d60a5184a03f04ea634560d6f998e667ada392775c"
+SOURCE_DIR="0xFFFF-0.10"
+PATCHES="0xffff-0.10.patchset"
 ARCHITECTURES="all"
+PROVIDES="
+	0xffff = $portVersion
+	cmd:0xffff = $portVersion
+	"
+REQUIRES="
+	haiku
+	lib:libusb_0.1
+	"
+BUILD_REQUIRES="
+	haiku_devel
+	libusb_compat_devel
+	"
+BUILD_PREREQUIRES="
+	cmd:gcc
+	cmd:make
+	"
+BUILD()
+	{
+		make $jobArgs
+	}
+INSTALL()
+	{
+		make install $jobArgs \
+		PREFIX=$prefix \
+		BINDIR=$binDir \
+		MANDIR=$manDir \
+		INSTALL=/bin/install
+		mv $binDir/0xFFFF $binDir/0xffff
+		cp $binDir/0xFFFF.1 $manDir/0xFFFF.1
+	}
