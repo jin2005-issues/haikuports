@@ -38,4 +38,6 @@ INSTALL()
 		MANDIR=$manDir \
 		INSTALL=/bin/install
 		mv $binDir/0xFFFF $binDir/0xffff
+		mkdir -v $manDir/man1
+		cp $binDir/0xFFFF.1 $manDir/0xffff.1
 	}
