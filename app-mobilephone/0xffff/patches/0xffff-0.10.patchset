@@ -1,3 +1,9 @@
+From d5455b7f0584cca7fd6de2de0ecbb2e4907f3c45 Mon Sep 17 00:00:00 2001
+From: Jinzhou Huang <2314662431@qq.com>
+Date: Mon, 7 Dec 2026 05:10:02 +0800
+Subject: Haiku: 0xffff Patch for Link Failed
+
+
 diff --git a/src/Makefile b/src/Makefile
 index 0f05ed6..357e80e 100644
 --- a/src/Makefile
@@ -11,3 +17,6 @@ index 0f05ed6..357e80e 100644
  
  DEPENDS = Makefile ../config.mk
  
+-- 
+2.56.0
+
