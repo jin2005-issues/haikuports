@@ -39,5 +39,5 @@ INSTALL()
 		INSTALL=/bin/install
 		mv $binDir/0xFFFF $binDir/0xffff
 		mkdir -pv $manDir/man1
-		cp $prefix/src/0xFFFF.1 $manDir/0xffff.1
+		cp $sourceDir/src/0xFFFF.1 $manDir/0xffff.1
 	}
